@@ -139,6 +139,7 @@ h1 span, h2 span { color: var(--rose); }
 .invite-image-card img { display: block; width: 100%; height: auto; aspect-ratio: 401 / 590; object-fit: contain; background: #fffdf3; }
 .invite-image-card.missing img { display: none; }
 .invite-image-missing { display: grid; place-items: center; min-height: 260px; margin: 0; border: 1px dashed rgba(255,228,196,.3); color: var(--muted); text-align: center; font-size: 10px; line-height: 1.8; }
+.invite-image-missing[hidden] { display: none; }
 .invite-save-button { display: block; margin-top: 10px; padding: 10px 8px; border: 1px solid rgba(246,198,109,.55); background: #5b2a4b; color: #ffe4ca; text-align: center; text-decoration: none; font-size: 10px; }
 .invite-save-button:hover { filter: brightness(1.15); }
 
