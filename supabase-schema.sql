@@ -56,3 +56,12 @@ create policy "Anyone can list gallery photos"
     bucket_id = 'wedding-photos'
     and (storage.foldername(name))[1] = 'gallery'
   );
+
+drop policy if exists "Anyone can list guest photos" on storage.objects;
+create policy "Anyone can list guest photos"
+  on storage.objects for select
+  to anon, authenticated
+  using (
+    bucket_id = 'wedding-photos'
+    and (storage.foldername(name))[1] = 'guest'
+  );
