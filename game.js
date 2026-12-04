@@ -352,6 +352,7 @@ function normalisePhoto(row) {
     mode: row.mode,
     folder_name: row.folder_name || '우리의 사진',
     original_name: row.original_name || 'memory.jpg',
+    storage_path: row.storage_path || '',
     public_url: row.public_url,
     created_at: row.created_at || new Date().toISOString(),
   };
@@ -363,11 +364,24 @@ async function fetchPhotos(mode) {
   if (mode === 'gallery') return fetchGalleryPhotos();
   const { data, error } = await supabaseClient
     .from('shared_photos')
-    .select('id, mode, folder_name, original_name, public_url, created_at')
+    .select('id, mode, folder_name, original_name, storage_path, public_url, created_at')
     .eq('mode', mode)
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return (data || []).map(normalisePhoto);
+  const rows = data || [];
+  if (mode !== 'guest' || !rows.length) return rows.map(normalisePhoto);
+
+  // Storage에서 삭제된 파일은 DB에 URL이 남아 있어도 화면에 표시하지 않습니다.
+  const { data: files, error: listError } = await supabaseClient.storage
+    .from(SUPABASE_BUCKET)
+    .list('guest', { limit: 1000, sortBy: { column: 'name', order: 'asc' } });
+  if (listError) throw listError;
+  const availablePaths = new Set(
+    (files || [])
+      .filter((file) => file.name && file.id)
+      .map((file) => `guest/${file.name}`),
+  );
+  return rows.filter((row) => availablePaths.has(row.storage_path)).map(normalisePhoto);
 }
 
 async function fetchGalleryPhotos() {
