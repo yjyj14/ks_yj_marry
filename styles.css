@@ -46,6 +46,7 @@ h1 { font: clamp(22px, 4vw, 38px)/1.45 var(--pixel); margin-bottom: 22px; }
 h1 span, h2 span { color: var(--rose); }
 .lead { color: #fce8df; line-height: 1.9; font-size: clamp(14px, 2vw, 17px); margin-bottom: 30px; }
 .tiny-note { color: rgba(255,245,232,.72); font-size: 10px; line-height: 1.8; margin: 20px 0 0; }
+.mini-info-button { margin-top: 14px; }
 .primary-button, .ghost-button, .touch-button {
   border: 0; cursor: pointer; color: var(--ink); transition: transform .15s ease, filter .15s ease, background .15s ease;
 }
@@ -124,6 +125,16 @@ h1 span, h2 span { color: var(--rose); }
 .memory-button:hover { transform: translateY(-2px); filter: brightness(1.12); }
 .memory-button.accent { border-color: rgba(159,226,207,.6); color: var(--mint); }
 .memory-button span { color: var(--rose); margin-left: 5px; }
+.wedding-info-modal { z-index: 25; }
+.wedding-dialog { width: min(100%, 820px); max-height: 92svh; overflow: auto; border: 2px solid #b96672; background: linear-gradient(150deg, #3a1e43, #1e132f); padding: 24px; box-shadow: 0 0 0 5px rgba(246,198,109,.08), 0 16px 40px rgba(0,0,0,.45); }
+.wedding-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
+.wedding-dialog-head h2 { font: 18px/1.6 var(--pixel); margin: 8px 0 0; }
+.wedding-dialog-head .dialog-kicker { margin: 0; }
+.invite-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.invite-image-card { margin: 0; padding: 10px; border: 1px solid rgba(255,228,196,.24); background: rgba(20,11,31,.5); }
+.invite-image-card img { display: block; width: 100%; height: auto; aspect-ratio: 401 / 590; object-fit: contain; background: #fffdf3; }
+.invite-save-button { display: block; margin-top: 10px; padding: 10px 8px; border: 1px solid rgba(246,198,109,.55); background: #5b2a4b; color: #ffe4ca; text-align: center; text-decoration: none; font-size: 10px; }
+.invite-save-button:hover { filter: brightness(1.15); }
 
 .modal-backdrop { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 20px; background: rgba(8,4,18,.78); backdrop-filter: blur(4px); }
 .modal-backdrop[hidden] { display: none; }
@@ -197,6 +208,10 @@ h1 span, h2 span { color: var(--rose); }
   .desktop-hint { display: none; }
   .memory-actions { grid-template-columns: 1fr; max-width: 300px; }
   .memory-dialog { padding: 18px 14px 22px; }
+  .wedding-dialog { padding: 18px 14px 22px; }
+  .invite-image-grid { gap: 8px; }
+  .invite-image-card { padding: 6px; }
+  .invite-save-button { font-size: 8px; padding: 9px 4px; }
   .lightbox-nav { width: 40px; height: 54px; }
   .lightbox-prev { left: 8px; }
   .lightbox-next { right: 8px; }

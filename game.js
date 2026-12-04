@@ -111,6 +111,7 @@ const chapterModal = $('#chapterModal');
 const memoryModal = $('#memoryModal');
 const memoryContent = $('#memoryContent');
 const photoLightbox = $('#photoLightbox');
+const weddingInfoModal = $('#weddingInfoModal');
 
 function showScreen(name) {
   [startScreen, gameScreen, clearScreen].forEach((screen) => screen.classList.remove('active'));
@@ -483,7 +484,7 @@ async function renderGalleryView() {
     renderPhotoGrid(grid, photos, '아직 웨딩사진이 없어요.<br />Supabase Storage의 gallery 폴더에 사진을 올려주세요.');
     if (!supabaseClient) setMemoryStatus('Supabase 연결 전 미리보기 모드입니다.');
   } catch (error) {
-    renderPhotoGrid(grid, getLocalPhotos('gallery').map(normalisePhoto), '사진을 불러오지 못했습니다.');
+    renderPhotoGrid(grid, [], '웨딩사진을 불러오지 못했습니다. 잠시 후 다시 열어주세요.');
     setMemoryStatus(`갤러리를 불러오지 못했습니다: ${error.message}`, true);
   }
 }
@@ -597,6 +598,29 @@ function closeLightbox() {
   state.lightboxIndex = 0;
 }
 
+function openWeddingInfo() {
+  weddingInfoModal.hidden = false;
+}
+
+function closeWeddingInfo() {
+  weddingInfoModal.hidden = true;
+}
+
+async function saveInviteImage(event) {
+  if (!navigator.share || !navigator.canShare) return;
+  try {
+    const link = event.currentTarget;
+    const response = await fetch(link.href);
+    const blob = await response.blob();
+    const file = new File([blob], link.download, { type: blob.type || 'image/jpeg' });
+    if (!navigator.canShare({ files: [file] })) return;
+    event.preventDefault();
+    await navigator.share({ title: '신관선 ♥ 이예지 청첩장', files: [file] });
+  } catch (error) {
+    // 공유를 취소하거나 지원하지 않는 브라우저에서는 기본 다운로드 동작을 사용합니다.
+  }
+}
+
 $('#startButton').addEventListener('click', startGame);
 $('#dialogButton').addEventListener('click', advanceDialogue);
 $('#restartButton').addEventListener('click', startGame);
@@ -607,14 +631,19 @@ $('#memoryCloseButton').addEventListener('click', closeMemoryModal);
 $('#lightboxCloseButton').addEventListener('click', closeLightbox);
 $('#lightboxPrevButton').addEventListener('click', () => moveLightbox(-1));
 $('#lightboxNextButton').addEventListener('click', () => moveLightbox(1));
+document.querySelectorAll('.wedding-info-trigger').forEach((button) => button.addEventListener('click', openWeddingInfo));
+$('#weddingInfoCloseButton').addEventListener('click', closeWeddingInfo);
+document.querySelectorAll('[data-save-invite]').forEach((link) => link.addEventListener('click', saveInviteImage));
 memoryModal.addEventListener('click', (event) => { if (event.target === memoryModal) closeMemoryModal(); });
 photoLightbox.addEventListener('click', (event) => { if (event.target === photoLightbox) closeLightbox(); });
+weddingInfoModal.addEventListener('click', (event) => { if (event.target === weddingInfoModal) closeWeddingInfo(); });
 window.addEventListener('keydown', (event) => {
   if (!photoLightbox.hidden && event.key === 'ArrowLeft') { event.preventDefault(); moveLightbox(-1); return; }
   if (!photoLightbox.hidden && event.key === 'ArrowRight') { event.preventDefault(); moveLightbox(1); return; }
   if (event.key === 'Escape') {
     if (!photoLightbox.hidden) closeLightbox();
     else if (!memoryModal.hidden) closeMemoryModal();
+    else if (!weddingInfoModal.hidden) closeWeddingInfo();
   }
 });
 window.addEventListener('keydown', handleKey);

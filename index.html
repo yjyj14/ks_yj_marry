@@ -17,6 +17,7 @@
           <p class="lead">두 사람이 만난 날부터<br />결혼식까지, 직접 플레이해보세요.</p>
           <button id="startButton" class="primary-button">START GAME <span>▶</span></button>
           <p class="tiny-note">PC: ← → 이동 · SPACE 점프<br />모바일: ◀ ▶ 이동 · ACTION 점프</p>
+          <button class="wedding-info-trigger mini-info-button" type="button">결혼식 확인하기</button>
         </div>
       </section>
 
@@ -94,12 +95,35 @@
           </div>
           <div class="clear-actions">
             <button id="copyButton" class="primary-button">초대 문구 복사 <span>♡</span></button>
+            <button class="wedding-info-trigger ghost-button" type="button">결혼식 확인하기</button>
             <button id="restartButton" class="ghost-button">다시 플레이</button>
           </div>
           <p id="copyStatus" class="copy-status" aria-live="polite"></p>
         </div>
       </section>
     </main>
+
+    <div id="weddingInfoModal" class="modal-backdrop wedding-info-modal" hidden>
+      <div class="wedding-dialog" role="dialog" aria-modal="true" aria-labelledby="weddingInfoTitle">
+        <div class="wedding-dialog-head">
+          <div>
+            <p class="dialog-kicker">WEDDING INFORMATION</p>
+            <h2 id="weddingInfoTitle">우리의 결혼식</h2>
+          </div>
+          <button id="weddingInfoCloseButton" class="modal-close" type="button" aria-label="결혼식 정보 닫기">닫기 ×</button>
+        </div>
+        <div class="invite-image-grid">
+          <figure class="invite-image-card">
+            <img src="assets/wedding-invite-1.jpg" alt="신관선 이예지 결혼식 안내 이미지" />
+            <a class="invite-save-button" data-save-invite href="assets/wedding-invite-1.jpg" download="신관선-이예지-청첩장-1.jpg">이미지 저장하기</a>
+          </figure>
+          <figure class="invite-image-card">
+            <img src="assets/wedding-invite-2.jpg" alt="신관선 이예지 결혼식 안내 이미지" />
+            <a class="invite-save-button" data-save-invite href="assets/wedding-invite-2.jpg" download="신관선-이예지-청첩장-2.jpg">이미지 저장하기</a>
+          </figure>
+        </div>
+      </div>
+    </div>
 
     <div id="chapterModal" class="modal-backdrop" hidden>
       <div class="dialog-card" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
