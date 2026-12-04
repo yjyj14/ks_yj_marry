@@ -61,6 +61,16 @@ window.SUPABASE_CONFIG = {
 
 GitHub Pages처럼 공개된 사이트에서 익명 업로드를 허용할 경우 스팸 방지나 업로드 제한을 추가하는 것을 권장합니다.
 
+### 테스트 사진 전체 초기화
+
+Storage의 `guest` 폴더를 비운 뒤에도 DB 기록은 남을 수 있습니다. 테스트 기록까지 모두 지우려면 Supabase SQL Editor에서 아래 문장을 한 번 실행합니다.
+
+```sql
+delete from public.shared_photos where mode = 'guest';
+```
+
+이 작업은 하객 사진 기록을 모두 삭제하므로 실제 운영 사진이 있을 때는 실행하지 않습니다.
+
 ### GitHub에 올리고 청첩장 주소 만들기
 
 압축파일 자체를 GitHub Pages에 올리는 것이 아니라, 압축을 푼 폴더 안의 파일과 `assets` 폴더를 저장소에 올립니다.
