@@ -56,6 +56,10 @@ h1 span, h2 span { color: var(--rose); }
 .primary-button:hover, .touch-button:hover { filter: brightness(1.12); transform: translateY(-2px); }
 .primary-button:active, .touch-button:active { transform: translateY(3px); }
 .ghost-button { background: transparent; color: var(--muted); padding: 13px 16px; font-size: 11px; }
+.wedding-info-trigger { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 16px; border: 1px solid rgba(246,198,109,.72); border-radius: 4px; background: linear-gradient(180deg, rgba(112,55,82,.96), rgba(74,34,67,.96)); color: #ffe7ca; cursor: pointer; font: 10px var(--pixel); letter-spacing: -.02em; box-shadow: 0 4px 0 #32182f, 0 8px 18px rgba(0,0,0,.2); transition: transform .15s ease, filter .15s ease, background .15s ease; }
+.wedding-info-trigger::before { content: '♥'; color: var(--rose); margin-right: 8px; }
+.wedding-info-trigger:hover { transform: translateY(-2px); filter: brightness(1.15); }
+.wedding-info-trigger:active { transform: translateY(2px); box-shadow: 0 2px 0 #32182f; }
 
 .game-screen { flex-direction: column; padding: 14px clamp(12px, 3vw, 30px) 20px; gap: 10px; background: linear-gradient(180deg, #140d22, #1a1027); }
 .game-hud { display: grid; grid-template-columns: 1.2fr 1fr auto; align-items: center; gap: 12px; }
@@ -133,6 +137,8 @@ h1 span, h2 span { color: var(--rose); }
 .invite-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .invite-image-card { margin: 0; padding: 10px; border: 1px solid rgba(255,228,196,.24); background: rgba(20,11,31,.5); }
 .invite-image-card img { display: block; width: 100%; height: auto; aspect-ratio: 401 / 590; object-fit: contain; background: #fffdf3; }
+.invite-image-card.missing img { display: none; }
+.invite-image-missing { display: grid; place-items: center; min-height: 260px; margin: 0; border: 1px dashed rgba(255,228,196,.3); color: var(--muted); text-align: center; font-size: 10px; line-height: 1.8; }
 .invite-save-button { display: block; margin-top: 10px; padding: 10px 8px; border: 1px solid rgba(246,198,109,.55); background: #5b2a4b; color: #ffe4ca; text-align: center; text-decoration: none; font-size: 10px; }
 .invite-save-button:hover { filter: brightness(1.15); }
 

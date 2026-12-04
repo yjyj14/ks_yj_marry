@@ -460,6 +460,12 @@ function renderPhotoGrid(container, photos, emptyMessage) {
     image.src = photo.public_url;
     image.alt = photo.original_name;
     tile.appendChild(image);
+    image.addEventListener('error', () => {
+      tile.remove();
+      if (!container.querySelector('.photo-tile')) {
+        container.innerHTML = '<div class="empty-gallery">현재 표시할 사진이 없어요.<br />Storage의 파일과 DB 기록을 확인해주세요.</div>';
+      }
+    });
     tile.addEventListener('click', () => openLightbox(photos, index));
     container.appendChild(tile);
   });
@@ -634,6 +640,13 @@ $('#lightboxNextButton').addEventListener('click', () => moveLightbox(1));
 document.querySelectorAll('.wedding-info-trigger').forEach((button) => button.addEventListener('click', openWeddingInfo));
 $('#weddingInfoCloseButton').addEventListener('click', closeWeddingInfo);
 document.querySelectorAll('[data-save-invite]').forEach((link) => link.addEventListener('click', saveInviteImage));
+document.querySelectorAll('.invite-image-card img').forEach((image) => {
+  image.addEventListener('error', () => {
+    image.hidden = true;
+    image.closest('.invite-image-card').classList.add('missing');
+    image.closest('.invite-image-card').querySelector('.invite-image-missing').hidden = false;
+  });
+});
 memoryModal.addEventListener('click', (event) => { if (event.target === memoryModal) closeMemoryModal(); });
 photoLightbox.addEventListener('click', (event) => { if (event.target === photoLightbox) closeLightbox(); });
 weddingInfoModal.addEventListener('click', (event) => { if (event.target === weddingInfoModal) closeWeddingInfo(); });
