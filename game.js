@@ -27,13 +27,13 @@ const scenes = [
     dialog: {
       kicker: 'FIRST MEETING UNLOCKED',
       title: '오스테리아세콘디에서',
-      body: '소개팅으로 처음 만난 날.\n두 사람의 이야기는 여기서 시작됐어요.\n예지는 문열고 들어오는 관선이를 보고 첫눈에 반했대요.',
+      body: '소개팅으로 처음 만난 날.\n아직은 조금 어색했지만, 두 사람의 이야기는 여기서 시작됐어요.\n예지는 문열고 들어오는 관선이를 보고 첫눈에 반했대요.',
     },
   },
   {
     title: '생일날의 소주 3잔',
     chapter: 'CHAPTER 02',
-    sign: '처음같이보내는 예지의 생일',
+    sign: '예지의 생일',
     bg: 'birthday.png',
     objective: '케이크와 소주 3잔을 준비해 생일을 완성하세요.',
     hint: '생일 아이템 4개를 모아 예지에게 다가가세요',
@@ -49,7 +49,7 @@ const scenes = [
     dialog: {
       kicker: 'BIRTHDAY MEMORY UNLOCKED',
       title: '예지 생일의 밤',
-      body: '6개월 만에 술 마실 생각에 신난 예지.\n그런데 관선이는 소주 3잔을 마시고 잠들어버렸고…\n관선이 주량에 예지는 충격받은 채 잠들었답니다.',
+      body: '6개월 만에 술 마실 생각에 신난 예지.\n그런데 관선이는 소주 3잔을 마시고 잠들어버렸고…\n예지는 충격받은 채 같이 잠들었답니다.',
     },
   },
   {
@@ -577,6 +577,9 @@ function renderLightboxPhoto() {
   $('#lightboxImage').src = photo.public_url;
   $('#lightboxImage').alt = photo.original_name || '확대된 추억 사진';
   $('#lightboxCaption').textContent = photo.original_name || '';
+  const saveButton = $('#lightboxSaveButton');
+  saveButton.href = photo.public_url;
+  saveButton.download = photo.original_name || `memory-${state.lightboxIndex + 1}.jpg`;
   $('#lightboxCounter').textContent = photos.length > 1 ? `${state.lightboxIndex + 1} / ${photos.length}` : '';
   const hasNavigation = photos.length > 1;
   $('#lightboxPrevButton').hidden = !hasNavigation;
@@ -640,12 +643,22 @@ $('#lightboxNextButton').addEventListener('click', () => moveLightbox(1));
 document.querySelectorAll('.wedding-info-trigger').forEach((button) => button.addEventListener('click', openWeddingInfo));
 $('#weddingInfoCloseButton').addEventListener('click', closeWeddingInfo);
 document.querySelectorAll('[data-save-invite]').forEach((link) => link.addEventListener('click', saveInviteImage));
+$('#lightboxSaveButton').addEventListener('click', saveInviteImage);
 document.querySelectorAll('.invite-image-card img').forEach((image) => {
   image.addEventListener('error', () => {
     image.hidden = true;
     image.closest('.invite-image-card').classList.add('missing');
     image.closest('.invite-image-card').querySelector('.invite-image-missing').hidden = false;
   });
+});
+const inviteLightboxPhotos = [...document.querySelectorAll('.invite-image-card img')].map((image, index) => ({
+  id: `invite-${index + 1}`,
+  mode: 'invite',
+  original_name: image.alt || `청첩장-${index + 1}.jpg`,
+  public_url: image.src,
+}));
+document.querySelectorAll('.invite-image-card img').forEach((image, index) => {
+  image.addEventListener('click', () => openLightbox(inviteLightboxPhotos, index));
 });
 memoryModal.addEventListener('click', (event) => { if (event.target === memoryModal) closeMemoryModal(); });
 photoLightbox.addEventListener('click', (event) => { if (event.target === photoLightbox) closeLightbox(); });

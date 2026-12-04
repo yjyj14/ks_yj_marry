@@ -136,7 +136,7 @@ h1 span, h2 span { color: var(--rose); }
 .wedding-dialog-head .dialog-kicker { margin: 0; }
 .invite-image-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .invite-image-card { margin: 0; padding: 10px; border: 1px solid rgba(255,228,196,.24); background: rgba(20,11,31,.5); }
-.invite-image-card img { display: block; width: 100%; height: auto; aspect-ratio: 401 / 590; object-fit: contain; background: #fffdf3; }
+.invite-image-card img { display: block; width: min(100%, 401px); height: auto; margin: 0 auto; aspect-ratio: 401 / 590; object-fit: contain; background: #fffdf3; cursor: zoom-in; }
 .invite-image-card.missing img { display: none; }
 .invite-image-missing { display: grid; place-items: center; min-height: 260px; margin: 0; border: 1px dashed rgba(255,228,196,.3); color: var(--muted); text-align: center; font-size: 10px; line-height: 1.8; }
 .invite-image-missing[hidden] { display: none; }
@@ -185,6 +185,7 @@ h1 span, h2 span { color: var(--rose); }
 .lightbox-next { right: 22px; }
 .lightbox-counter { position: fixed; top: 23px; left: 50%; transform: translateX(-50%); color: #ffe8d6; font-size: 11px; background: rgba(15,7,24,.72); padding: 8px 11px; }
 .lightbox-caption { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); color: #ffe8d6; font-size: 11px; background: rgba(15,7,24,.72); padding: 8px 11px; }
+.lightbox-save-button { position: fixed; left: 50%; bottom: 52px; transform: translateX(-50%); min-width: 150px; margin: 0; z-index: 2; }
 
 @keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes float { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-7px) rotate(4deg); } }
