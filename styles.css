@@ -244,8 +244,24 @@ button { font: inherit; }
 .ks-invite-image-section { padding-top: 48px; padding-bottom: 48px; }
 .ks-invite-image-section img { display: block; width: min(100%, 430px); margin: 0 auto; border: 1px solid rgba(78,81,70,.16); box-shadow: 0 12px 28px rgba(69,65,49,.1); }
 .ks-account { background: #f1eee6; }
-.ks-account details { max-width: 500px; margin: 0 auto; text-align: left; }
-.ks-account details:first-of-type { margin-top: 30px; }
+.ks-account-group { max-width: 620px; margin: 30px auto 0; overflow: hidden; border: 2px solid #d0d0cd; border-radius: 10px; background: #fff; box-shadow: 0 4px 14px rgba(40,40,30,.08); text-align: left; }
+.ks-account-group + .ks-account-group { margin-top: 28px; }
+.ks-account-group-header { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 20px 38px; border: 0; border-bottom: 2px solid #d0d0cd; background: #fff; color: #6b9cac; cursor: pointer; text-align: left; font: 24px 'Noto Serif KR', Georgia, serif; }
+.ks-account-group[data-account-side="bride"] .ks-account-group-header { color: #c8797b; }
+.ks-account-chevron { color: #848582; font: 30px/1 Georgia, serif; transition: transform .2s ease; }
+.ks-account-group.is-collapsed .ks-account-chevron { transform: rotate(180deg); }
+.ks-account-rows[hidden] { display: none; }
+.ks-account-row { min-height: 170px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 25px 38px; border-bottom: 2px solid #d0d0cd; }
+.ks-account-row:last-child { border-bottom: 0; }
+.ks-account-role { margin: 0 0 17px; color: #6b9cac; font: 21px 'Noto Serif KR', Georgia, serif; }
+.ks-account-group[data-account-side="bride"] .ks-account-role { color: #c8797b; }
+.ks-account-number { margin: 0 0 8px; color: #4b4d49; font: 18px var(--mono); }
+.ks-account-owner { margin: 0; color: #4b4d49; font: 16px 'Noto Serif KR', Georgia, serif; }
+.ks-account-actions { display: grid; gap: 10px; flex: 0 0 126px; }
+.ks-account-actions button { min-height: 54px; border: 2px solid #d5d6d3; border-radius: 8px; background: #fff; color: #4b4d49; font: 16px 'Noto Serif KR', Georgia, serif; box-shadow: 0 2px 5px rgba(20,20,15,.08); }
+.ks-account-actions button:disabled { opacity: 1; cursor: default; }
+.ks-account-actions .ks-kakao-button { border: 0; background: #ffe816; color: #111; font: 700 18px Arial, sans-serif; box-shadow: 0 5px 10px rgba(185,166,0,.18); }
+.ks-kakao-button span { display: inline-grid; place-items: center; width: 21px; height: 17px; margin-right: 3px; border-radius: 50%; background: #111; color: #ffe816; font-size: 10px; }
 .ks-guestbook { padding-bottom: 90px; }
 .ks-guestbook > p:not(.ks-overline) { margin: 20px 0 26px; color: #77786d; font: 13px/1.9 'Noto Serif KR', Georgia, serif; }
 .ks-footer { padding: 42px 20px 48px; text-align: center; background: #5f6a55; color: rgba(255,253,248,.82); font: 9px/2 var(--mono); letter-spacing: .12em; }
@@ -424,6 +440,14 @@ h1 span, h2 span { color: var(--rose); }
   .ks-person-card p:last-child { font-size: 11px; }
   .ks-date-card { margin-top: 28px; }
   .ks-calendar { border-spacing: 2px; }
+  .ks-account-group-header { padding: 16px 18px; font-size: 20px; }
+  .ks-account-row { min-height: 150px; padding: 21px 18px; gap: 10px; }
+  .ks-account-role { margin-bottom: 13px; font-size: 17px; }
+  .ks-account-number { font-size: 13px; }
+  .ks-account-owner { font-size: 13px; }
+  .ks-account-actions { flex-basis: 100px; gap: 8px; }
+  .ks-account-actions button { min-height: 45px; font-size: 13px; }
+  .ks-account-actions .ks-kakao-button { font-size: 15px; }
   .project-select-screen { padding: 16px 10px; }
   .project-window { height: calc(100svh - 32px); min-height: 500px; padding: 7px; border-width: 6px; }
   .project-titlebar { height: 64px; padding: 0 10px; gap: 8px; }
