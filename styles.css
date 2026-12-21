@@ -154,6 +154,103 @@ button { font: inherit; }
   white-space: nowrap;
 }
 
+/* KS letter-style invitation */
+.ks-screen {
+  width: min(100%, 820px);
+  min-height: 100vh;
+  align-items: stretch;
+  justify-content: center;
+  overflow: visible;
+  background: #f7f3eb;
+  color: #4d5146;
+  box-shadow: 0 0 48px rgba(20, 18, 12, .22);
+}
+.ks-page {
+  width: 100%;
+  min-height: 100vh;
+  background: #f7f3eb;
+  background-image: radial-gradient(rgba(86, 84, 66, .055) .7px, transparent .7px);
+  background-size: 7px 7px;
+}
+.ks-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 22px;
+  background: rgba(247,243,235,.88);
+  border-bottom: 1px solid rgba(78, 81, 70, .12);
+  backdrop-filter: blur(12px);
+}
+.ks-back-button, .ks-music-button {
+  border: 1px solid rgba(78, 81, 70, .24);
+  background: rgba(255,255,255,.45);
+  color: #4d5146;
+  cursor: pointer;
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+  padding: 9px 11px;
+}
+.ks-music-button { width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 16px; }
+.ks-hero { padding: 24px 24px 54px; text-align: center; }
+.ks-hero-card { width: min(100%, 440px); margin: 0 auto; border: 1px solid rgba(78, 81, 70, .18); box-shadow: 0 18px 38px rgba(69, 65, 49, .14); background: #fffdf8; }
+.ks-hero-card img { display: block; width: 100%; height: auto; }
+.ks-hero-caption { margin: 18px 0 0; color: #747568; font: 10px var(--mono); letter-spacing: .12em; }
+.ks-section { padding: 74px clamp(22px, 8vw, 72px); text-align: center; border-top: 1px solid rgba(78, 81, 70, .12); }
+.ks-overline { margin: 0 0 18px; color: #a58667; font: 10px var(--mono); letter-spacing: .18em; }
+.ks-section h2 { margin: 0; color: #4d5146; font: 500 clamp(27px, 5vw, 42px)/1.45 'Noto Serif KR', Georgia, serif; letter-spacing: -.04em; }
+.ks-section h2 em { color: #8e9880; font-style: normal; }
+.ks-ornament { margin: 25px 0 28px; color: #b99570; font-size: 14px; letter-spacing: .35em; }
+.ks-invitation p:not(.ks-overline):not(.ks-signature) { color: #77786d; font: 14px/2.15 'Noto Serif KR', Georgia, serif; }
+.ks-signature { margin: 32px 0 0; color: #5c624e; font: 16px 'Noto Serif KR', Georgia, serif; letter-spacing: .18em; }
+.ks-signature span { color: #b99570; padding: 0 8px; }
+.ks-couple { background: rgba(255,255,255,.34); }
+.ks-couple-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 38px; }
+.ks-person-card { padding: 24px 14px 22px; border: 1px solid rgba(78, 81, 70, .15); background: rgba(255,255,255,.54); }
+.ks-initial { width: 72px; height: 72px; display: grid; place-items: center; margin: 0 auto 17px; border-radius: 50%; background: #aab9a1; color: #fffdf8; font: 28px Georgia, serif; }
+.ks-initial-rose { background: #cba3a0; }
+.ks-role, .ks-venue-label { margin: 0 0 9px; color: #a58667; font: 9px var(--mono); letter-spacing: .16em; }
+.ks-person-card h3 { margin: 0; color: #4d5146; font: 20px 'Noto Serif KR', Georgia, serif; }
+.ks-person-card p:last-child { margin: 15px 0 0; color: #797a70; font: 12px/1.9 'Noto Serif KR', Georgia, serif; }
+.ks-date-section { background: #f1eee6; }
+.ks-date-card { display: grid; grid-template-columns: 1fr 1px 1fr; align-items: center; width: min(100%, 480px); margin: 36px auto 30px; padding: 18px 10px; border-top: 1px solid rgba(78,81,70,.28); border-bottom: 1px solid rgba(78,81,70,.28); }
+.ks-date-card > div:not(.ks-date-divider) { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #77786d; font: 11px 'Noto Serif KR', Georgia, serif; }
+.ks-date-card strong { color: #5b604d; font: 36px Georgia, serif; line-height: 1; }
+.ks-date-divider { width: 1px; height: 70px; background: rgba(78,81,70,.24); }
+.ks-calendar { width: min(100%, 500px); margin: 0 auto; border-collapse: separate; border-spacing: 4px; color: #77786d; font: 11px var(--mono); }
+.ks-calendar caption { padding: 0 0 12px; color: #5b604d; font: 17px Georgia, serif; }
+.ks-calendar th { padding: 5px 0; color: #a58667; font-weight: 400; }
+.ks-calendar td { position: relative; height: 35px; padding: 4px; }
+.ks-calendar td:first-child { color: #c48c8c; }
+.ks-calendar .is-wedding-day { border: 1px solid #9a6f67; border-radius: 50%; color: #fffdf8; background: #9a6f67; font-weight: 700; }
+.ks-calendar .is-wedding-day small { position: absolute; left: 50%; top: 100%; transform: translateX(-50%); color: #9a6f67; font: 7px var(--mono); white-space: nowrap; }
+.ks-section-lead { margin: 18px 0 0; color: #77786d; font: 13px/1.9 'Noto Serif KR', Georgia, serif; }
+.ks-interview-list { display: grid; gap: 10px; margin-top: 30px; text-align: left; }
+.ks-interview-list details, .ks-account details { border-bottom: 1px solid rgba(78,81,70,.18); }
+.ks-interview-list summary, .ks-account summary { display: flex; align-items: center; gap: 13px; padding: 18px 2px; cursor: pointer; color: #575c4c; list-style: none; font: 14px 'Noto Serif KR', Georgia, serif; }
+.ks-interview-list summary::-webkit-details-marker, .ks-account summary::-webkit-details-marker { display: none; }
+.ks-interview-list summary span { color: #b99570; font: 11px var(--mono); }
+.ks-interview-list details p, .ks-account details p { margin: 0; padding: 0 2px 18px 37px; color: #797a70; font: 12px/1.9 'Noto Serif KR', Georgia, serif; }
+.ks-guide { background: rgba(255,255,255,.36); }
+.ks-venue-card { width: min(100%, 500px); margin: 34px auto 0; padding: 32px 18px; border: 1px solid rgba(78,81,70,.17); background: #fffdf8; box-shadow: 0 12px 28px rgba(69,65,49,.08); }
+.ks-venue-card h3 { margin: 0; color: #4d5146; font: 23px 'Noto Serif KR', Georgia, serif; }
+.ks-venue-card > p:not(.ks-venue-label) { color: #77786d; font: 13px/1.9 'Noto Serif KR', Georgia, serif; }
+.ks-map-actions { display: flex; justify-content: center; gap: 8px; margin-top: 22px; }
+.ks-map-actions a, .ks-outline-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 9px 14px; border: 1px solid #828a75; background: transparent; color: #5c624e; cursor: pointer; text-decoration: none; font: 10px var(--mono); }
+.ks-map-actions a:hover, .ks-outline-button:hover { background: #828a75; color: #fffdf8; }
+.ks-placeholder-note { margin: 20px 0 0; color: #929387; font: 11px/1.8 'Noto Serif KR', Georgia, serif; }
+.ks-invite-image-section { padding-top: 48px; padding-bottom: 48px; }
+.ks-invite-image-section img { display: block; width: min(100%, 430px); margin: 0 auto; border: 1px solid rgba(78,81,70,.16); box-shadow: 0 12px 28px rgba(69,65,49,.1); }
+.ks-account { background: #f1eee6; }
+.ks-account details { max-width: 500px; margin: 0 auto; text-align: left; }
+.ks-account details:first-of-type { margin-top: 30px; }
+.ks-guestbook { padding-bottom: 90px; }
+.ks-guestbook > p:not(.ks-overline) { margin: 20px 0 26px; color: #77786d; font: 13px/1.9 'Noto Serif KR', Georgia, serif; }
+.ks-footer { padding: 42px 20px 48px; text-align: center; background: #5f6a55; color: rgba(255,253,248,.82); font: 9px/2 var(--mono); letter-spacing: .12em; }
+.ks-footer strong { color: #fffdf8; font-size: 12px; letter-spacing: .2em; }
+
 .start-screen, .clear-screen { align-items: center; justify-content: center; padding: 28px 18px; }
 .clear-screen { overflow-y: auto; }
 .start-screen::before, .clear-screen::before {
@@ -318,6 +415,15 @@ h1 span, h2 span { color: var(--rose); }
 
 @media (max-width: 720px) {
   .screen { min-height: 100svh; }
+  .ks-screen { width: 100%; box-shadow: none; }
+  .ks-topbar { padding: 12px 14px; }
+  .ks-hero { padding: 14px 14px 40px; }
+  .ks-section { padding: 58px 20px; }
+  .ks-couple-grid { gap: 10px; }
+  .ks-person-card { padding-inline: 9px; }
+  .ks-person-card p:last-child { font-size: 11px; }
+  .ks-date-card { margin-top: 28px; }
+  .ks-calendar { border-spacing: 2px; }
   .project-select-screen { padding: 16px 10px; }
   .project-window { height: calc(100svh - 32px); min-height: 500px; padding: 7px; border-width: 6px; }
   .project-titlebar { height: 64px; padding: 0 10px; gap: 8px; }
