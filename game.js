@@ -99,6 +99,7 @@ const state = {
 
 const $ = (selector) => document.querySelector(selector);
 const projectSelectScreen = $('#projectSelectScreen');
+const ksScreen = $('#ksScreen');
 const startScreen = $('#startScreen');
 const gameScreen = $('#gameScreen');
 const clearScreen = $('#clearScreen');
@@ -115,8 +116,8 @@ const photoLightbox = $('#photoLightbox');
 const weddingInfoModal = $('#weddingInfoModal');
 
 function showScreen(name) {
-  [projectSelectScreen, startScreen, gameScreen, clearScreen].forEach((screen) => screen.classList.remove('active'));
-  ({ projects: projectSelectScreen, start: startScreen, game: gameScreen, clear: clearScreen }[name]).classList.add('active');
+  [projectSelectScreen, ksScreen, startScreen, gameScreen, clearScreen].forEach((screen) => screen.classList.remove('active'));
+  ({ projects: projectSelectScreen, ks: ksScreen, start: startScreen, game: gameScreen, clear: clearScreen }[name]).classList.add('active');
   state.screen = name;
 }
 
@@ -127,7 +128,8 @@ function openProject(project) {
     showScreen('start');
     return;
   }
-  status.textContent = 'KS 프로젝트는 아직 준비 중이에요.';
+  status.textContent = '';
+  showScreen('ks');
 }
 
 function startGame() {
@@ -643,6 +645,17 @@ async function saveInviteImage(event) {
 
 document.querySelectorAll('[data-project]').forEach((button) => {
   button.addEventListener('click', () => openProject(button.dataset.project));
+});
+$('#ksBackButton').addEventListener('click', () => showScreen('projects'));
+$('#ksMusicButton').addEventListener('click', (event) => {
+  const button = event.currentTarget;
+  const isOn = button.getAttribute('aria-pressed') === 'true';
+  button.setAttribute('aria-pressed', String(!isOn));
+  button.textContent = isOn ? '♪' : '♫';
+  button.setAttribute('aria-label', isOn ? '배경 음악 준비 중' : '배경 음악은 아직 연결되지 않았습니다');
+});
+$('#ksGuestbookButton').addEventListener('click', () => {
+  $('#ksGuestbookButton').textContent = '방명록 기능을 준비하고 있어요';
 });
 $('#startButton').addEventListener('click', startGame);
 $('#dialogButton').addEventListener('click', advanceDialogue);
