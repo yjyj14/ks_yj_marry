@@ -654,6 +654,16 @@ $('#ksMusicButton').addEventListener('click', (event) => {
   button.textContent = isOn ? '♪' : '♫';
   button.setAttribute('aria-label', isOn ? '배경 음악 준비 중' : '배경 음악은 아직 연결되지 않았습니다');
 });
+document.querySelectorAll('.ks-account-group-header').forEach((button) => {
+  button.addEventListener('click', () => {
+    const group = button.closest('.ks-account-group');
+    const rows = group.querySelector('.ks-account-rows');
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!isOpen));
+    rows.hidden = isOpen;
+    group.classList.toggle('is-collapsed', isOpen);
+  });
+});
 $('#ksGuestbookButton').addEventListener('click', () => {
   $('#ksGuestbookButton').textContent = '방명록 기능을 준비하고 있어요';
 });
