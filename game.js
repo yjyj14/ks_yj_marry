@@ -77,7 +77,7 @@ const scenes = [
 ];
 
 const state = {
-  screen: 'start',
+  screen: 'projects',
   sceneIndex: 0,
   collected: new Set(),
   playerX: 10,
@@ -98,6 +98,7 @@ const state = {
 };
 
 const $ = (selector) => document.querySelector(selector);
+const projectSelectScreen = $('#projectSelectScreen');
 const startScreen = $('#startScreen');
 const gameScreen = $('#gameScreen');
 const clearScreen = $('#clearScreen');
@@ -114,9 +115,19 @@ const photoLightbox = $('#photoLightbox');
 const weddingInfoModal = $('#weddingInfoModal');
 
 function showScreen(name) {
-  [startScreen, gameScreen, clearScreen].forEach((screen) => screen.classList.remove('active'));
-  ({ start: startScreen, game: gameScreen, clear: clearScreen }[name]).classList.add('active');
+  [projectSelectScreen, startScreen, gameScreen, clearScreen].forEach((screen) => screen.classList.remove('active'));
+  ({ projects: projectSelectScreen, start: startScreen, game: gameScreen, clear: clearScreen }[name]).classList.add('active');
   state.screen = name;
+}
+
+function openProject(project) {
+  const status = $('#projectStatus');
+  if (project === 'yj') {
+    status.textContent = '';
+    showScreen('start');
+    return;
+  }
+  status.textContent = 'KS 프로젝트는 아직 준비 중이에요.';
 }
 
 function startGame() {
@@ -630,6 +641,9 @@ async function saveInviteImage(event) {
   }
 }
 
+document.querySelectorAll('[data-project]').forEach((button) => {
+  button.addEventListener('click', () => openProject(button.dataset.project));
+});
 $('#startButton').addEventListener('click', startGame);
 $('#dialogButton').addEventListener('click', advanceDialogue);
 $('#restartButton').addEventListener('click', startGame);
