@@ -9,7 +9,38 @@
   </head>
   <body>
     <main class="app-shell">
-      <section id="startScreen" class="screen start-screen active" aria-label="게임 시작 화면">
+      <section id="projectSelectScreen" class="screen project-select-screen active" aria-label="프로젝트 선택 화면">
+        <div class="project-window" role="dialog" aria-labelledby="projectWindowTitle">
+          <div class="project-titlebar">
+            <h1 id="projectWindowTitle">Enter the project name</h1>
+            <div class="window-controls" aria-hidden="true">
+              <span>—</span>
+              <span>□</span>
+              <span>×</span>
+            </div>
+          </div>
+          <div class="project-window-body">
+            <div class="project-scrollbar" aria-hidden="true">
+              <span class="scroll-arrow">▲</span>
+              <span class="scroll-track"></span>
+              <span class="scroll-arrow">▼</span>
+            </div>
+            <div class="project-folder-grid">
+              <button class="project-folder" type="button" data-project="ks" aria-label="KS 프로젝트 열기">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">KS</span>
+              </button>
+              <button class="project-folder" type="button" data-project="yj" aria-label="YJ 프로젝트 열기">
+                <span class="folder-icon" aria-hidden="true"></span>
+                <span class="folder-label">YJ</span>
+              </button>
+            </div>
+            <p id="projectStatus" class="project-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="startScreen" class="screen start-screen" aria-label="게임 시작 화면">
         <div class="title-art" aria-hidden="true"></div>
         <div class="start-copy">
           <p class="eyebrow">A 3-MINUTE LOVE STORY QUEST</p>
